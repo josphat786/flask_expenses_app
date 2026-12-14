@@ -1,0 +1,333 @@
+{
+  "info": {
+    "_postman_id": "cfb99c5f-da99-4875-933e-d9e34ffa20bd",
+    "name": "Flask Expense API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60853181",
+    "_collection_link": "https://go.postman.co/collection/60853181-cfb99c5f-da99-4875-933e-d9e34ffa20bd?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "http://localhost:5000/login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{basic_auth_0q6k}}",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"wanjiku\",\"password\":\"pass1234\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "login"
+          ]
+        },
+        "description": "Login"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:5000/expenses?page=1&per_page=10",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc5NzI0MjUwMCwianRpIjoiMzRjYzU3ZDQtMTIyZS00NTY5LTg3NTgtMWVjNWY3NWZiOTg1IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3OTcyNDI1MDAsImV4cCI6MTc5NzI0MzQwMH0.PnfN69vJaYtSTEKKdXjI0VY3wovzHEzh3WT0EXvyFDY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{basic_auth_0q6k}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"wanjiku\",\"password\":\"pass1234\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "me"
+          ]
+        },
+        "description": "verification"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:5000/expenses/2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1d14}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{basic_auth_0q6k}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"amount\": 1850\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/expenses/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "expenses",
+            "2"
+          ]
+        },
+        "description": "Expenses tracking"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:5000/expenses/2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1d14}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{basic_auth_0q6k}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"amount\": 1850\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/expenses/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "expenses",
+            "2"
+          ]
+        },
+        "description": "deleting an expense"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:5000/expenses/2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0qto}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{basic_auth_0q6k}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"amount\":50\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/expenses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "expenses",
+            "1"
+          ]
+        },
+        "description": "limiting another user from editing other persons records"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:5000/expenses/2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0qto}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{basic_auth_0q6k}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"amount\":50\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/expenses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "expenses",
+            "1"
+          ]
+        },
+        "description": "limiting another user from deleting other persons records"
+      },
+      "response": []
+    },
+    {
+      "name": "http://localhost:5000/expenses/2",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0qto}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{basic_auth_0q6k}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"amount\":50\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/expenses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "expenses",
+            "1"
+          ]
+        },
+        "description": "limiting another user from deleting other persons records"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "basic_auth_0q6k",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0h3m",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1d14",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0qto",
+      "secret": true
+    }
+  ]
+}
